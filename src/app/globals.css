@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@property --accent-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff80b2;
+}
+
+html {
+  color-scheme: dark;
+  background: #0e0d11;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: #f4f2f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The whole page takes its tint from whatever is spinning. */
+main {
+  --accent-color: rgb(var(--accent));
+  --line: color-mix(in oklab, var(--accent-color) 22%, #26242b);
+  --soft: color-mix(in oklab, var(--accent-color) 22%, #b4b0ba);
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(16px, 3vw, 32px);
+  background: color-mix(in oklab, var(--accent-color) 9%, #0c0b0f);
+  transition: --accent-color 1.2s ease;
+}
+
+.stage {
+  grid-row: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-geist-mono), monospace;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+header {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+section {
+  grid-row: 3;
+  width: min(100%, 640px);
+  margin: 0 auto;
+}
+
+.caption {
+  min-height: 24px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.caption strong {
+  margin-right: 6px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.caption s {
+  margin-right: 6px;
+}
+
+form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--accent-color) 7%, #17151b);
+}
+
+form:focus-within {
+  border-color: var(--accent-color);
+}
+
+label {
+  flex: none;
+  font-size: 19px;
+  color: var(--soft);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 19px;
+  color: inherit;
+  caret-color: var(--accent-color);
+}
+
+input::placeholder {
+  color: color-mix(in oklab, var(--soft) 72%, transparent);
+}
+
+.matches {
+  position: absolute;
+  inset: auto 0 calc(100% + 8px);
+  z-index: 1;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--accent-color) 7%, #17151b);
+}
+
+.matches [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.matches [aria-selected="true"] {
+  background: var(--line);
+}
+
+.matches img,
+.matches span {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  text-align: center;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.matches b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.matches small {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+form button {
+  flex: none;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 13px;
+  font-weight: 600;
+  color: #121015;
+  background: var(--accent-color);
+}
+
+form button:hover {
+  background: color-mix(in oklab, var(--accent-color) 84%, white);
+}
+
+form button:active {
+  transform: scale(0.97);
+}
+
+.quiet {
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.quiet:hover {
+  color: #fff;
+  background: var(--line);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+@media (max-width: 560px) {
+  label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  form {
+    padding-left: 18px;
+  }
+
+  ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: calc(-1 * clamp(16px, 3vw, 32px));
+    padding-inline: clamp(16px, 3vw, 32px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  li {
+    flex: none;
+  }
+}
